@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Sync | Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="erp-styles.css">
+    <link rel="stylesheet" href="dynamic-styles.css">
+    <!-- Using Phosphor Icons for modern iconography -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Overlay -->
+        <div class="sidebar-overlay"></div>
+
+        <!-- Hidden Sidebar -->
+        <aside class="erp-sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="ph-bold ph-graduation-cap"></i>
+                    <span>Student Sync</span>
+                </div>
+                <div class="close-sidebar"><i class="ph ph-x"></i></div>
+            </div>
+
+            <div class="sidebar-user">
+                <div class="user-avatar">
+                    <img src="https://ui-avatars.com/api/?name=Partho+Banerjee&background=3b82f6&color=fff" alt="User">
+                </div>
+                <div class="user-details">
+                    <span class="name">Partho Banerjee</span>
+                    <span class="id">ID: 2024001</span>
+                </div>
+            </div>
+
+<nav class="sidebar-menu">
+                <a href="#" class="sidebar-link active" data-page="dashboard"><i class="ph ph-house"></i> Dashboard</a>
+                <a href="#" class="sidebar-link" data-page="attendance"><i class="ph ph-calendar-check"></i> Attendance</a>
+                <a href="#" class="sidebar-link" data-page="hostel"><i class="ph ph-building"></i> Hostel</a>
+                <a href="#" class="sidebar-link" data-page="syllabus"><i class="ph ph-book-bookmark"></i> Syllabus</a>
+                <a href="#" class="sidebar-link" data-page="fees"><i class="ph ph-currency-inr"></i> Fees</a>
+                <a href="#" class="sidebar-link" data-page="profile"><i class="ph ph-user-circle"></i> Profile</a>
+                <a href="#" class="sidebar-link" data-page="elearning"><i class="ph ph-laptop"></i> E-Learning</a>
+                <a href="#" class="sidebar-link" data-page="canteen"><i class="ph ph-fork-knife"></i> Canteen</a>
+                <a href="#" class="sidebar-link" data-page="library"><i class="ph ph-book-open"></i> Library</a>
+                <a href="#" class="sidebar-link" data-page="transport"><i class="ph ph-bus"></i> Transport</a>
+                <a href="#" class="sidebar-link" data-page="exam"><i class="ph ph-clipboard-text"></i> Exam</a>
+                <a href="#" class="sidebar-link" data-page="placement"><i class="ph ph-briefcase"></i> Placement</a>
+                <a href="#" class="sidebar-link" data-page="grievance"><i class="ph ph-chat-circle"></i> Grievance</a>
+                <a href="#" class="sidebar-link" data-page="feedback"><i class="ph ph-thumbs-up"></i> Feedback</a>
+                <a href="#" class="sidebar-link" data-page="notice"><i class="ph ph-megaphone"></i> Notice Board</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="sidebar-link logout" onclick="handleLogout(event)"><i class="ph ph-sign-out"></i> Logout</a>
+                <a href="welcome.html" class="sidebar-link" style="margin-top: 10px;"><i class="ph ph-house"></i> Home</a>
+            </div>
+        </aside>
+
+        <!-- 1. Main Header (Navy Blue) -->
+        <header class="erp-header">
+            <div class="header-left">
+                <div class="menu-toggle"><i class="ph ph-list"></i></div>
+                <div class="logo-text">St. Vincent Pallotti College of Engineering and Technology, Nagpur.</div>
+            </div>
+            <div class="header-right">
+                <div class="user-dropdown">
+                    <span>Partho Jayant Banerjee</span>
+                    <i class="ph ph-caret-down"></i>
+                </div>
+                <div class="system-time">
+                    <span class="date">06-FEB</span>
+                    <span class="time">23:13</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- New CAS Banner -->
+        <div class="cas-banner">
+            <div class="cas-left">CAS</div>
+            <div class="cas-center">Self Attendance Report (SE B.Tech. CE-A 2025-2026(SEMESTER IV))</div>
+            <div class="cas-right"><i class="ph-bold ph-x"></i></div>
+        </div>
+
+        <!-- Floating Sidebar Toggle -->
+        <div class="floating-sidebar-toggle">
+            <i class="ph-bold ph-dots-three-vertical"></i>
+        </div>
+
+        <!-- 2. Navigation Tabs -->
+        <nav class="erp-nav-tabs">
+            <button class="tab-btn active">Dashboard</button>
+            <button class="tab-btn">News</button>
+            <button class="tab-btn">Videos</button>
+            <button class="tab-btn">Gallery</button>
+            <button class="tab-btn">Events</button>
+        </nav>
+
+        <!-- 3. Dashboard Grid Content -->
+        <main class="erp-dashboard">
+
+            <!-- Widget 1: My Timetable -->
+            <div class="erp-widget widget-timetable">
+                <div class="widget-header">
+                    <h3>My Timetable</h3>
+                </div>
+                <div class="widget-body">
+                    <div class="timetable-nav">
+                        <i class="ph ph-arrow-circle-left"></i>
+                        <span>Friday <small style="color:#64748b; margin-left:8px;">Feb 06, 2026</small></span>
+                        <i class="ph ph-arrow-circle-right"></i>
+                    </div>
+                    <div class="timetable-list">
+                        <div class="class-item">
+                            <div class="class-time">09:00 AM<br><small>10:00 AM</small></div>
+                            <div class="class-info">
+                                <div class="class-name">MDM - II Power Electronics</div>
+                                <div class="class-meta">D.S.W. [MDM_PE], [, F15]</div>
+                            </div>
+                        </div>
+                        <div class="class-item">
+                            <div class="class-time">10:00 AM<br><small>11:00 AM</small></div>
+                            <div class="class-info">
+                                <div class="class-name">Database Management S...</div>
+                                <div class="class-meta">M.V.B. [AL], [, BF-05A]</div>
+                            </div>
+                        </div>
+                        <div class="class-item">
+                            <div class="class-time">11:15 AM<br><small>01:15 PM</small></div>
+                            <div class="class-info">
+                                <div class="class-name">Technical Skill Developme...</div>
+                                <div class="class-meta">D.R.G. [A3], [, BF-05A]</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Widget 2: My Syllabus Status -->
+            <div class="erp-widget widget-syllabus">
+                <div class="widget-header">
+                    <h3>My Syllabus Status</h3>
+                    <i class="ph ph-arrows-clockwise"></i>
+                </div>
+                <div class="widget-body">
+                    <div style="text-align: right; color:#64748b; font-size: 0.75rem; margin-bottom: 10px;">06/02/2026
+                        01:06:AM</div>
+                    <div class="chart-container">
+                        <!-- Bar 1 -->
+                        <div class="bar-group">
+                            <div class="bar-value">33%</div>
+                            <div class="bar" style="height: 33%;"></div>
+                            <div class="bar-label">24CE401T</div>
+                        </div>
+                        <!-- Bar 2 -->
+                        <div class="bar-group">
+                            <div class="bar-value">20%</div>
+                            <div class="bar" style="height: 20%;"></div>
+                            <div class="bar-label">24CE402T</div>
+                        </div>
+                        <!-- Bar 3 -->
+                        <div class="bar-group">
+                            <div class="bar-value">35%</div>
+                            <div class="bar" style="height: 35%;"></div>
+                            <div class="bar-label">24CE405T</div>
+                        </div>
+                        <!-- Bar 4 -->
+                        <div class="bar-group">
+                            <div class="bar-value">31%</div>
+                            <div class="bar" style="height: 31%;"></div>
+                            <div class="bar-label">24EE403M</div>
+                        </div>
+                        <!-- Bar 5 -->
+                        <div class="bar-group">
+                            <div class="bar-value">33%</div>
+                            <div class="bar" style="height: 33%;"></div>
+                            <div class="bar-label">24CE409T</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- Row 2 -->
+
+            <!-- Widget 4: My Fees Status -->
+            <div class="erp-widget widget-fees">
+                <div class="widget-header">
+                    <h3>My Fees Status</h3>
+                    <i class="ph ph-arrows-clockwise"></i>
+                </div>
+                <div class="widget-body">
+                    <div style="text-align: right; color:#64748b; font-size: 0.75rem; margin-bottom: 20px;">06/02/2026
+                        11:12 PM</div>
+                    <h4 style="margin:0; font-weight:600;">Regular Fee</h4>
+                    <p style="color:#64748b; font-size:0.9rem;">No pending dues.</p>
+                </div>
+            </div>
+
+            <!-- Widget 5: My Result -->
+            <div class="erp-widget widget-result">
+                <div class="widget-header">
+                    <h3>My Result (Sem-III) : 4.12</h3>
+                </div>
+                <div class="widget-body">
+                    <table class="attendance-table">
+                        <tr>
+                            <td style="color:#64748b;">24CE3...</td>
+                            <td class="att-subject">Mathematics for Computer...</td>
+                            <td class="att-type">TH</td>
+                            <td class="att-val" style="color:#22c55e;">P</td>
+                        </tr>
+                        <tr>
+                            <td style="color:#64748b;">24CE3...</td>
+                            <td class="att-subject">Data Structures</td>
+                            <td class="att-type">TH</td>
+                            <td class="att-val" style="color:#22c55e;">P</td>
+                        </tr>
+                        <tr>
+                            <td style="color:#64748b;">24CE3...</td>
+                            <td class="att-subject">Data Structures Lab</td>
+                            <td class="att-type">PR</td>
+                            <td class="att-val" style="color:#22c55e;">P</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Widget 6: Back Subject Details -->
+            <div class="erp-widget widget-backlog">
+                <div class="widget-header">
+                    <h3>Back Subject Details</h3>
+                </div>
+                <div class="widget-body"
+                    style="display:flex; justify-content:center; align-items:center; flex-direction:column;">
+                    <div
+                        style="margin-bottom:8px; width: 100%; display:flex; justify-content:space-between; font-size:0.8rem; color:#64748b;">
+                        <span><i class="ph ph-arrow-left"></i> Back</span>
+                        <span>Next <i class="ph ph-arrow-right"></i></span>
+                    </div>
+                    <i class="ph-duotone ph-thumbs-up" style="font-size: 4rem; color: #cbd5e1; margin: 1rem 0;"></i>
+                    <p style="color:#64748b; font-size:0.9rem;">No Backlogs!</p>
+                </div>
+            </div>
+
+            <!-- Widget 7: Important Updates -->
+            <div class="erp-widget widget-updates">
+                <div class="widget-header">
+                    <h3>Important Updates</h3>
+                </div>
+                <div class="widget-body" style="display:flex; justify-content:center; align-items:center;">
+                    <button
+                        style="border:none; background:#f1f5f9; width:60px; height:60px; border-radius:50%; position:relative; cursor:pointer;">
+                        <i class="ph ph-bell" style="font-size:1.5rem; color:#64748b;"></i>
+                        <span
+                            style="position:absolute; top:0; right:0; background:#ef4444; color:white; font-size:0.7rem; width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center;">0</span>
+                    </button>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Right Sidebar Panel -->
+        <aside class="right-panel">
+            <div class="right-panel-header">
+                <h4>Quick Stats</h4>
+                <i class="ph ph-arrows-clockwise"></i>
+            </div>
+            
+            <!-- Attendance Stat -->
+            <div class="stat-card attendance-stat">
+                <div class="stat-icon">
+                    <i class="ph ph-calendar-check"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-label">Attendance</div>
+                    <div class="stat-value">96%</div>
+                    <div class="stat-trend positive">
+                        <i class="ph ph-trending-up"></i> +2.3%
+                    </div>
+                </div>
+            </div>
+
+            <!-- CGPA Stat -->
+            <div class="stat-card cgpa-stat">
+                <div class="stat-icon">
+                    <i class="ph ph-chart-line"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-label">CGPA</div>
+                    <div class="stat-value">8.9 <span class="stat-sub">/10</span></div>
+                    <div class="stat-trend positive">
+                        <i class="ph ph-trending-up"></i> +0.2
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Notifications -->
+            <div class="right-section notifications">
+                <div class="section-header">
+                    <h4>Notifications</h4>
+                    <span class="badge">3</span>
+                </div>
+                <div class="notification-list">
+                    <div class="notification-item">
+                        <i class="ph ph-bell-ringing"></i>
+                        <div class="notif-content">
+                            <div class="notif-title">Placement Drive: ABC Corp</div>
+                            <div class="notif-time">2 hours ago</div>
+                        </div>
+                    </div>
+                    <div class="notification-item">
+                        <i class="ph ph-bookmark-simple"></i>
+                        <div class="notif-content">
+                            <div class="notif-title">Syllabus Update - DBMS</div>
+                            <div class="notif-time">1 day ago</div>
+                        </div>
+                    </div>
+                    <div class="notification-item">
+                        <i class="ph ph-calendar"></i>
+                        <div class="notif-content">
+                            <div class="notif-title">Exam Schedule Released</div>
+                            <div class="notif-time">3 days ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Calendar -->
+            <div class="right-section calendar">
+                <div class="section-header">
+                    <h4>This Week</h4>
+                </div>
+                <div class="calendar-days">
+                    <div class="calendar-day today">
+                        <div class="day-num">6</div>
+                        <div class="day-name">Fri</div>
+                        <div class="day-events">3 classes</div>
+                    </div>
+                    <div class="calendar-day">
+                        <div class="day-num">7</div>
+                        <div class="day-name">Sat</div>
+                        <div class="day-events">Holiday</div>
+                    </div>
+                    <div class="calendar-day">
+                        <div class="day-num">8</div>
+                        <div class="day-name">Sun</div>
+                        <div class="day-events">Off</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="right-section quick-links">
+                <div class="section-header">
+                    <h4>Quick Access</h4>
+                </div>
+                <div class="quick-link-list">
+                    <a href="#" class="quick-link"><i class="ph ph-calendar-check"></i> My Attendance</a>
+                    <a href="#" class="quick-link"><i class="ph ph-chart-line"></i> Results</a>
+                    <a href="#" class="quick-link"><i class="ph ph-megaphone"></i> Notices</a>
+                    <a href="#" class="quick-link"><i class="ph ph-clipboard-text"></i> Timetable</a>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Check login status on page load
+        // Check login status on page load (Optional)
+        document.addEventListener('DOMContentLoaded', () => {
+            const loggedInUser = localStorage.getItem('loggedInUser');
+
+            if (loggedInUser) {
+                // Update user info
+                const storedUser = localStorage.getItem(`user_${loggedInUser}`) || localStorage.getItem('userData');
+                const user = storedUser ? JSON.parse(storedUser) : null;
+
+                if (user) {
+                    // Update sidebar user
+                    const userNameEl = document.querySelector('.sidebar-user .name');
+                    const userIdEl = document.querySelector('.sidebar-user .id');
+                    const userAvatar = document.querySelector('.sidebar-user .user-avatar img');
+                    if (userNameEl) userNameEl.textContent = user.name;
+                    if (userIdEl) userIdEl.textContent = `ID: ${loggedInUser}`;
+                    if (userAvatar) userAvatar.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name)}&background=3b82f6&color=fff`;
+
+                    // Update header user
+                    const headerUser = document.querySelector('.header-right .user-dropdown span');
+                    if (headerUser) headerUser.textContent = user.name;
+                }
+            }
+        });
+
+        function handleLogout(e) {
+            e.preventDefault();
+            localStorage.removeItem('loggedInUser');
+            localStorage.removeItem('userData');
+            window.location.href = 'welcome.html';
+        }
+    </script>
+</body>
+
+</html>

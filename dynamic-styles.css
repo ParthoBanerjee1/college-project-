@@ -1,0 +1,145 @@
+/* Dynamic Background Animation */
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+body {
+    background: linear-gradient(-45deg, #0f172a, #1e293b, #1e1b4b, #0f172a);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+/* Glassmorphism Enhancements */
+.site-header,
+.stat-card,
+.course-card,
+.task-item,
+.auth-card,
+.map-container,
+.login-card {
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    background-color: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Card Hover Effects - 3D Lift */
+.stat-card:hover,
+.course-card:hover,
+.task-item:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+    border-color: rgba(99, 102, 241, 0.3);
+    /* Indigo border glow */
+}
+
+/* Pulse Animation for Live Status */
+@keyframes pulse-dot {
+    0% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+}
+
+.timeline-item.active::before {
+    animation: pulse-dot 2s infinite;
+}
+
+/* Button Ripple & Glow */
+.login-btn,
+.submit-btn,
+.icon-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.login-btn:hover,
+.submit-btn:hover {
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.6);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Text Shimmer for Headings */
+@keyframes shine {
+    to {
+        background-position: 200% center;
+    }
+}
+
+.greeting h1,
+.auth-header h1,
+.login-header h1,
+.title,
+.widget-header h3 {
+    background: linear-gradient(to right, #f8fafc 20%, #8b5cf6 40%, #f8fafc 60%, #f8fafc 80%);
+    background-size: 200% auto;
+    color: #000;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 5s linear infinite;
+}
+
+/* Subtle Color Transitions for Other Text Elements */
+.widget-body p,
+.widget-body span,
+.widget-body td,
+.att-subject,
+.class-name,
+.class-meta {
+    transition: color 0.3s ease;
+}
+
+.widget-body p:hover,
+.widget-body span:hover,
+.widget-body td:hover,
+.att-subject:hover,
+.class-name:hover,
+.class-meta:hover {
+    color: #8b5cf6;
+}
+
+.site-header {
+    transition: padding 0.3s ease, background-color 0.3s ease;
+}
+
+/* Sticky Header Dynamic State */
+.site-header.scrolled {
+    background-color: rgba(15, 23, 42, 0.9);
+    padding: 0 1.5rem;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
